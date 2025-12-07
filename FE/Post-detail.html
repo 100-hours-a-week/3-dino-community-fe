@@ -1,0 +1,847 @@
+    <!DOCTYPE html>
+    <html lang="ko">
+    <head>
+        <meta charset="UTF-8" />
+        <title>게시글 상세 - Pretest</title>
+        <style>
+            * {
+              box-sizing: border-box;
+            }
+
+            body {
+              margin: 0;
+              font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+              background: #050712; /* 다크 배경 */
+              color: #e5e7eb;
+            }
+
+            .page {
+              min-height: 100vh;
+              padding: 16px 32px 32px;
+              max-width: 960px;
+              margin: 0 auto;
+            }
+
+            /* ===== 상단 헤더 ===== */
+            .header {
+              margin-bottom: 12px;
+            }
+
+            .header-top {
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              position: relative;
+              padding: 8px 0;
+            }
+
+            .back-button {
+              position: absolute;
+              left: 0;
+              display: flex;
+              align-items: center;
+              gap: 4px;
+              cursor: pointer;
+              font-size: 18px;
+              color: #9ca3af;
+            }
+
+            .back-button span {
+              font-size: 14px;
+            }
+
+            .site-title {
+              margin: 0;
+              font-size: 24px;
+              font-weight: 600;
+              cursor: pointer;
+              letter-spacing: 0.16em;
+              text-transform: uppercase;
+            }
+
+            /* 프로필 메뉴 래퍼 (우상단 고정) */
+            .profile-menu {
+              position: absolute;
+              right: 0;
+              top: 50%;
+              transform: translateY(-50%);
+            }
+
+            .profile-nickname-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #4b5563;
+      background: #020617;
+      color: #e5e7eb;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .profile-nickname-btn:hover {
+      background: #020617;
+      border-color: #a855f7;
+    }
+
+    .profile-caret {
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+
+
+            /* 드롭다운 */
+            .profile-dropdown {
+              position: absolute;
+              top: 46px;
+              right: 0;
+              min-width: 180px;
+              background: #020617;
+              border-radius: 12px;
+              box-shadow: 0 12px 30px rgba(15, 23, 42, 0.8);
+              padding: 6px 0;
+              display: none;
+              z-index: 100;
+              border: 1px solid #1f2933;
+            }
+
+            .profile-menu.open .profile-dropdown {
+              display: block;
+            }
+
+            .profile-menu-item {
+              width: 100%;
+              padding: 8px 14px;
+              border: none;
+              background: transparent;
+              text-align: left;
+              font-size: 13px;
+              color: #e5e7eb;
+              cursor: pointer;
+              line-height: 1.4;
+            }
+
+            .profile-menu-item:hover {
+              background: rgba(148, 163, 184, 0.14);
+            }
+
+            .divider {
+              border-top: 1px solid rgba(148, 163, 184, 0.4);
+              margin-top: 8px;
+            }
+
+            /* ===== 본문 레이아웃 ===== */
+            .content {
+              max-width: 720px;
+              margin: 32px auto 0;
+            }
+
+            /* 글 상단 정보 */
+            .post-header {
+              margin-bottom: 20px;
+            }
+
+            .post-title {
+              margin: 0 0 10px;
+              font-size: 24px;
+              font-weight: 600;
+              color: #f9fafb;
+            }
+
+            .post-header-row {
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              gap: 16px;
+              font-size: 13px;
+              color: #9ca3af;
+            }
+
+            .post-author-info {
+              display: flex;
+              align-items: center;
+              gap: 8px;
+            }
+
+            .post-author-name {
+              font-size: 13px;
+              color: #e5e7eb;
+            }
+
+            .post-date {
+              white-space: nowrap;
+              color: #9ca3af;
+            }
+
+            .post-actions {
+              display: flex;
+              gap: 8px;
+              margin-left: 8px;
+            }
+
+            .outline-button {
+              padding: 6px 14px;
+              border-radius: 999px;
+              border: 1px solid #a855f7;
+              background: transparent;
+              color: #e5e7eb;
+              font-size: 12px;
+              cursor: pointer;
+              white-space: nowrap;
+            }
+
+            .outline-button.danger {
+              border-color: #f97373;
+              color: #fca5a5;
+            }
+
+            .outline-button:hover {
+              background: rgba(88, 28, 135, 0.4);
+            }
+
+            .outline-button.danger:hover {
+              background: rgba(127, 29, 29, 0.45);
+            }
+
+            /* ===== 이미지 + 본문 텍스트 ===== */
+            .post-body {
+              background: radial-gradient(circle at top left, rgba(88, 28, 135, 0.28), transparent 60%),
+                #020617;
+              border-radius: 18px;
+              padding: 22px 24px 24px;
+              box-shadow: 0 18px 60px rgba(15, 23, 42, 0.95);
+              border: 1px solid rgba(148, 163, 184, 0.35);
+            }
+
+            .post-image-placeholder {
+              width: 100%;
+              height: 220px;
+              background: #020617;
+              border-radius: 10px;
+              margin-bottom: 16px;
+              border: 1px dashed rgba(75, 85, 99, 0.9);
+            }
+
+            .post-text {
+              font-size: 14px;
+              line-height: 1.8;
+              color: #e5e7eb;
+              white-space: pre-line;
+            }
+
+            /* ===== 좋아요/조회수/댓글 수 ===== */
+            .stats-boxes {
+              margin-top: 20px;
+              display: flex;
+              gap: 10px;
+              justify-content: flex-start;
+              flex-wrap: wrap;
+            }
+
+            .stat-box {
+              min-width: 120px;
+              text-align: center;
+              padding: 8px 0;
+              border-radius: 999px;
+              background: rgba(15, 23, 42, 0.95);
+              box-shadow: 0 6px 18px rgba(15, 23, 42, 0.9);
+              font-size: 12px;
+              color: #9ca3af;
+              border: 1px solid rgba(148, 163, 184, 0.4);
+            }
+
+            .stat-number {
+              font-weight: 700;
+              color: #e5e7eb;
+              margin-right: 4px;
+            }
+
+            /* ===== 댓글 입력 영역 ===== */
+            .comment-section {
+              margin-top: 32px;
+            }
+
+            .comment-input-card {
+              background: #020617;
+              border-radius: 16px;
+              padding: 16px 18px 14px;
+              box-shadow: 0 16px 40px rgba(15, 23, 42, 0.9);
+              border: 1px solid rgba(148, 163, 184, 0.3);
+              margin-bottom: 24px;
+            }
+
+            .comment-input {
+              width: 100%;
+              min-height: 80px;
+              padding: 10px 12px;
+              resize: vertical;
+              border-radius: 10px;
+              border: 1px solid #1f2937;
+              font-size: 13px;
+              font-family: inherit;
+              box-sizing: border-box;
+              background: #020617;
+              color: #e5e7eb;
+            }
+
+            .comment-input::placeholder {
+              color: #6b7280;
+            }
+
+            .comment-actions {
+              margin-top: 10px;
+              display: flex;
+              justify-content: flex-end;
+            }
+
+            .comment-submit-button {
+              padding: 8px 18px;
+              border-radius: 999px;
+              border: none;
+              background: linear-gradient(135deg, #7c3aed, #a855f7);
+              color: #ffffff;
+              font-size: 13px;
+              font-weight: 600;
+              cursor: pointer;
+            }
+
+            .comment-submit-button:hover {
+              filter: brightness(1.05);
+            }
+
+            /* ===== 댓글 리스트 ===== */
+            .comment-list {
+              display: flex;
+              flex-direction: column;
+              gap: 12px;
+              margin-top: 8px;
+            }
+
+            .comment-item {
+              display: flex;
+              gap: 8px;
+              font-size: 13px;
+              color: #e5e7eb;
+            }
+
+
+            .comment-body {
+              flex: 1;
+              background: #020617;
+              border-radius: 12px;
+              padding: 8px 12px;
+              box-shadow: 0 6px 18px rgba(15, 23, 42, 0.9);
+              border: 1px solid rgba(148, 163, 184, 0.35);
+            }
+
+            .comment-header {
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              margin-bottom: 4px;
+            }
+
+            .comment-author {
+              font-weight: 500;
+              color: #e5e7eb;
+            }
+
+            .comment-date {
+              font-size: 11px;
+              color: #9ca3af;
+              white-space: nowrap;
+              margin-left: 8px;
+            }
+
+            .comment-actions-inline {
+              display: flex;
+              gap: 4px;
+              margin-left: 8px;
+            }
+
+            .comment-text {
+              font-size: 13px;
+              line-height: 1.5;
+              white-space: pre-line;
+              color: #e5e7eb;
+            }
+
+            .comment-action-btn {
+              border: none;
+              background: transparent;
+              font-size: 11px;
+              color: #9ca3af;
+              cursor: pointer;
+              padding: 2px 4px;
+            }
+
+            .comment-action-btn:hover {
+              color: #e5e7eb;
+            }
+        </style>
+    </head>
+    <body>
+    <div class="page">
+        <!-- 상단 헤더 -->
+        <header class="header">
+            <div class="header-top">
+                <div class="back-button" id="backButton">
+                    <span>&lt;</span>
+                </div>
+                <h1 class="site-title" id="siteTitle">PRETEST</h1>
+                <div class="profile-menu" id="profile-menu">
+                    <button class="profile-nickname-btn" id="profile-toggle" type="button">
+                        <span id="header-nickname">사용자</span>
+                        <span class="profile-caret">▾</span>
+                    </button>
+
+                    <div class="profile-dropdown" id="profile-dropdown">
+                        <button class="profile-menu-item" type="button" data-action="profile">
+                            회원정보 수정
+                        </button>
+                        <button class="profile-menu-item" type="button" data-action="password">
+                            비밀번호 수정
+                        </button>
+                        <button class="profile-menu-item" type="button" data-action="logout">
+                            로그아웃
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="divider"></div>
+        </header>
+
+        <!-- 본문 -->
+        <main class="content" id="postDetail">
+            <!-- JS로 내용이 채워짐 -->
+        </main>
+    </div>
+
+    <script>
+        let currentUserId = null;
+
+        const siteTitleEl = document.getElementById('siteTitle');
+        if (siteTitleEl) {
+          siteTitleEl.addEventListener('click', () => {
+            window.location.href = 'Posts.html';
+          });
+        }
+
+        // ===== 프로필 드롭다운 토글 =====
+        const profileMenu = document.getElementById('profile-menu');
+        const profileToggle = document.getElementById('profile-toggle');
+        const profileDropdown = document.getElementById('profile-dropdown');
+
+        if (profileMenu && profileToggle && profileDropdown) {
+          profileToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            profileMenu.classList.toggle('open');
+          });
+
+          profileDropdown.addEventListener('click', (e) => {
+            const target = e.target;
+            if (!(target instanceof HTMLElement)) return;
+
+            const action = target.dataset.action;
+            if (!action) return;
+
+            if (action === 'profile') {
+              window.location.href = 'Profile-edit.html';
+            } else if (action === 'password') {
+              window.location.href = 'Password-edit.html';
+            } else if (action === 'logout') {
+              handleLogout();
+            }
+          });
+
+          document.addEventListener('click', (e) => {
+            if (!profileMenu.classList.contains('open')) return;
+            if (!profileMenu.contains(e.target)) {
+              profileMenu.classList.remove('open');
+            }
+          });
+
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+              profileMenu.classList.remove('open');
+            }
+          });
+        }
+
+        async function handleLogout() {
+          try {
+            await fetch('/api/logout', {
+              method: 'POST',
+              credentials: 'include'
+            });
+            window.location.href = 'login.html';
+          } catch (err) {
+            console.error(err);
+            window.location.href = 'login.html';
+          }
+        }
+
+        async function loadCurrentUser() {
+          try {
+            const res = await fetch('/api/me', {
+              method: 'GET',
+              credentials: 'include'
+            });
+
+            if (res.status === 401) {
+              window.location.href = 'login.html';
+              return;
+            }
+
+            if (!res.ok) {
+              console.error('failed to load current user', res.status);
+              return;
+            }
+
+            const data = await res.json();
+            currentUserId = data.userId;
+          const headerNicknameEl = document.getElementById('header-nickname');
+        if (headerNicknameEl) {
+          headerNicknameEl.textContent = data.nickname;
+        }
+      } catch (err) {
+        console.error(err);
+      }
+        }
+
+        function getPostIdFromQuery() {
+          const params = new URLSearchParams(window.location.search);
+          return params.get('id');
+        }
+
+        function renderPostDetail(postData, commentList) {
+          const container = document.getElementById('postDetail');
+
+          const imageHtml = postData.imageUrl
+            ? `<img src="${postData.imageUrl}" alt="게시글 이미지" style="width:100%;height:auto;border-radius:10px;margin-bottom:16px;" />`
+            : `<div class="post-image-placeholder"></div>`;
+
+          const editButtonsHtml = postData.isMine
+            ? `
+              <div class="post-actions">
+                <button class="outline-button" type="button" id="post-edit-button">수정</button>
+                <button class="outline-button danger" type="button" id="post-delete-button">삭제</button>
+              </div>
+            `
+            : '';
+
+          const commentsHtml = commentList
+            .map(c => {
+              const inlineActions = c.isMine
+                ? `
+                  <div class="comment-actions-inline">
+                    <button
+                      class="comment-action-btn"
+                      type="button"
+                      data-action="edit-comment"
+                      data-comment-id="${c.id}"
+                    >
+                      수정
+                    </button>
+                    <button
+                      class="comment-action-btn"
+                      type="button"
+                      data-action="delete-comment"
+                      data-comment-id="${c.id}"
+                    >
+                      삭제
+                    </button>
+                  </div>
+                `
+                : '';
+
+              return `
+                <div class="comment-item">
+
+                  <div class="comment-body">
+                    <div class="comment-header">
+                      <div>
+                        <span class="comment-author">${c.author}</span>
+                        <span class="comment-date">${c.createdAt}</span>
+                      </div>
+                      ${inlineActions}
+                    </div>
+                    <div class="comment-text">${c.content}</div>
+                  </div>
+                </div>
+              `;
+            })
+            .join('');
+
+          container.innerHTML = `
+            <section class="post-header">
+              <h2 class="post-title">${postData.title}</h2>
+              <div class="post-header-row">
+                <div class="post-author-info">
+
+                  <span class="post-author-name">${postData.author}</span>
+                </div>
+                <div class="post-header-row">
+                  <span class="post-date">${postData.createdAt}</span>
+                  ${editButtonsHtml}
+                </div>
+              </div>
+            </section>
+
+            <section class="post-body">
+
+    <!--          ${imageHtml}-->
+    <!--이미지 추후 변경-->
+
+              <div class="post-text">${postData.content}</div>
+
+              <div class="stats-boxes">
+                <div class="stat-box">
+                  <span class="stat-number">${postData.likes}</span>좋아요수
+                </div>
+                <div class="stat-box">
+                  <span class="stat-number">${postData.views}</span>조회수
+                </div>
+                <div class="stat-box">
+                  <span class="stat-number">${postData.commentsCount}</span>댓글
+                </div>
+              </div>
+            </section>
+
+            <section class="comment-section">
+              <div class="comment-input-card">
+                <textarea
+                  class="comment-input"
+                  id="commentInput"
+                  placeholder="댓글을 남겨주세요!"
+                ></textarea>
+                <div class="comment-actions">
+                  <button class="comment-submit-button" type="button" id="commentSubmit">
+                    댓글 등록
+                  </button>
+                </div>
+              </div>
+
+              <div class="comment-list" id="commentList">
+                ${commentsHtml}
+              </div>
+            </section>
+          `;
+        }
+
+        async function loadPostDetail() {
+          const id = getPostIdFromQuery();
+          const container = document.getElementById('postDetail');
+
+          if (!id) {
+            container.innerHTML = '<p>잘못된 접근입니다. 게시글 ID가 없습니다.</p>';
+            return;
+          }
+
+          try {
+            const res = await fetch(`/api/posts/${id}`);
+            if (res.status === 404) {
+              container.innerHTML = '<p>게시글을 찾을 수 없습니다.</p>';
+              return;
+            }
+            if (!res.ok) {
+              container.innerHTML = '<p>게시글을 불러오지 못했습니다. 잠시 후 다시 시도해주세요.</p>';
+              console.error('failed to fetch post detail', res.status);
+              return;
+            }
+
+            const data = await res.json();
+            const postData = {
+              id: data.id,
+              title: data.title,
+              content: data.content,
+              imageUrl: data.imageUrl,
+              author: data.authorNickname,
+              authorProfileUrl: 'https://via.placeholder.com/64?text=A',
+              likes: data.likeCount,
+              commentsCount: data.commentCount,
+              views: data.views,
+              createdAt: data.createdAt,
+              isMine: currentUserId !== null && data.authorId === currentUserId
+            };
+
+            const commentList = (data.comments || []).map(c => ({
+              id: c.id,
+              author: c.authorNickname,
+              content: c.content,
+              createdAt: c.createdAt,
+              authorProfileUrl: 'https://via.placeholder.com/48?text=C',
+              isMine: currentUserId !== null && (c.authorId === currentUserId || data.authorId === currentUserId)
+            }));
+
+            renderPostDetail(postData, commentList);
+          } catch (err) {
+            console.error(err);
+            container.innerHTML = '<p>서버와 통신 중 오류가 발생했습니다.</p>';
+          }
+        }
+
+        document.getElementById('backButton').addEventListener('click', () => {
+          history.back();
+        });
+
+        async function addComment() {
+          const textarea = document.getElementById('commentInput');
+          const content = textarea.value.trim();
+          const postId = getPostIdFromQuery();
+
+          if (!postId) {
+            alert('게시글 ID가 없습니다.');
+            return;
+          }
+
+          if (!content) {
+            alert('댓글 내용을 입력해주세요.');
+            textarea.focus();
+            return;
+          }
+
+          try {
+            const res = await fetch(`/api/posts/${postId}/comments`, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({ content })
+            });
+
+            if (res.status === 401) {
+              alert('로그인이 필요합니다.');
+              window.location.href = 'login.html';
+              return;
+            }
+
+            if (!res.ok) {
+              alert('댓글 등록에 실패했습니다. (status: ' + res.status + ')');
+              return;
+            }
+
+            textarea.value = '';
+            await loadPostDetail();
+          } catch (err) {
+            console.error(err);
+            alert('서버와 통신 중 오류가 발생했습니다.');
+          }
+        }
+
+        async function onDeletePost() {
+          const postId = getPostIdFromQuery();
+          if (!postId) {
+            alert('게시글 ID가 없습니다.');
+            return;
+          }
+
+          const ok = confirm('정말 이 게시글을 삭제하시겠습니까?');
+          if (!ok) return;
+
+          try {
+            const res = await fetch(`/api/posts/${postId}`, {
+              method: 'DELETE',
+              credentials: 'include'
+            });
+
+            if (res.status === 401) {
+              alert('로그인이 필요합니다.');
+              window.location.href = 'login.html';
+              return;
+            }
+
+            if (res.status === 403) {
+              alert('작성자만 게시글을 삭제할 수 있습니다.');
+              return;
+            }
+
+            if (res.status !== 204 && !res.ok) {
+              alert('게시글 삭제에 실패했습니다. (status: ' + res.status + ')');
+              return;
+            }
+
+            window.location.href = 'Posts.html';
+          } catch (e) {
+            console.error(e);
+            alert('서버와 통신 중 오류가 발생했습니다.');
+          }
+        }
+
+        async function deleteComment(commentId) {
+          if (!commentId) {
+            alert('댓글 ID가 없습니다.');
+            return;
+          }
+
+          const ok = confirm('이 댓글을 삭제하시겠습니까?');
+          if (!ok) return;
+
+          try {
+            const res = await fetch(`/api/comments/${commentId}`, {
+              method: 'DELETE',
+              credentials: 'include'
+            });
+
+            if (res.status === 401) {
+              alert('로그인이 필요합니다.');
+              window.location.href = 'login.html';
+              return;
+            }
+
+            if (res.status === 403) {
+              alert('이 댓글을 삭제할 권한이 없습니다.');
+              return;
+            }
+
+            if (res.status !== 204 && !res.ok) {
+              alert('댓글 삭제에 실패했습니다. (status: ' + res.status + ')');
+              return;
+            }
+
+            await loadPostDetail();
+          } catch (err) {
+            console.error(err);
+            alert('서버와 통신 중 오류가 발생했습니다.');
+          }
+        }
+
+        document.addEventListener('click', (e) => {
+          const target = e.target;
+
+          if (target.id === 'commentSubmit') {
+            addComment();
+            return;
+          }
+
+          if (target.id === 'post-delete-button') {
+            onDeletePost();
+            return;
+          }
+
+          const actionBtn = target.closest('.comment-action-btn');
+          if (actionBtn) {
+            const action = actionBtn.dataset.action;
+            const commentId = actionBtn.dataset.commentId;
+
+            if (action === 'delete-comment') {
+              deleteComment(commentId);
+              return;
+            }
+
+            if (action === 'edit-comment') {
+              // TODO: 댓글 수정 기능
+              return;
+            }
+          }
+        });
+
+        (async () => {
+          await loadCurrentUser();
+          await loadPostDetail();
+        })();
+    </script>
+    </body>
+    </html>

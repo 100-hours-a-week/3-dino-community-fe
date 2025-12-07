@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <title>회원정보 수정 - Pretest</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+          margin: 0;
+          font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+          background: #020617; /* 다크 배경 */
+          color: #e5e7eb;
+        }
+
+        .page {
+          min-height: 100vh;
+          padding: 16px 32px 32px;
+          max-width: 1280px;
+          margin: 0 auto;
+        }
+
+        /* ===== 헤더 (다른 다크 페이지와 동일 컨셉) ===== */
+        .header {
+          margin-bottom: 16px;
+        }
+
+        .header-top {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          position: relative;
+          padding: 8px 0;
+        }
+
+        .site-title {
+          margin: 0;
+          font-size: 22px;
+          font-weight: 600;
+          letter-spacing: 0.08em;
+          color: #f9fafb;
+          cursor: pointer;
+          text-transform: uppercase;
+        }
+
+        .divider {
+          border-top: 1px solid #1f2937;
+          margin-top: 8px;
+        }
+
+        /* 우측 닉네임 드롭다운 */
+        .profile-menu {
+          position: absolute;
+          right: 0;
+          top: 50%;
+          transform: translateY(-50%);
+        }
+
+        .profile-trigger {
+          padding: 6px 12px;
+          border-radius: 999px;
+          border: 1px solid #1f2937;
+          background: #020617;
+          font-size: 13px;
+          color: #e5e7eb;
+          cursor: pointer;
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+        }
+
+        .profile-trigger:hover {
+          background: #0b1120;
+          border-color: #334155;
+        }
+
+        .profile-trigger-arrow {
+          font-size: 10px;
+          opacity: 0.7;
+        }
+
+        .profile-dropdown {
+          position: absolute;
+          top: 40px;
+          right: 0;
+          min-width: 160px;
+          background: #020617;
+          border-radius: 12px;
+          box-shadow: 0 18px 40px rgba(15, 23, 42, 0.8);
+          padding: 6px 0;
+          display: none;
+          border: 1px solid #1f2937;
+          z-index: 200;
+        }
+
+        .profile-menu.open .profile-dropdown {
+          display: block;
+        }
+
+        .profile-menu-item {
+          width: 100%;
+          padding: 8px 14px;
+          border: none;
+          background: transparent;
+          text-align: left;
+          font-size: 13px;
+          color: #e5e7eb;
+          cursor: pointer;
+          line-height: 1.4;
+        }
+
+        .profile-menu-item:hover {
+          background: #0b1120;
+          color: #f9fafb;
+        }
+
+        /* ===== 본문 ===== */
+        .content {
+          max-width: 640px;
+          margin: 40px auto 0;
+        }
+
+        .page-heading {
+          font-size: 22px;
+          font-weight: 600;
+          margin-bottom: 24px;
+          text-align: center;
+          color: #f9fafb;
+        }
+
+        .settings-shell {
+          border-radius: 20px;
+          padding: 1px;
+          background: radial-gradient(circle at top left, #a855f7 0, #0284c7 40%, #020617 70%);
+          box-shadow: 0 24px 60px rgba(15, 23, 42, 0.85);
+        }
+
+        .settings-card {
+          background: #020617;
+          border-radius: 20px;
+          padding: 24px 24px 20px;
+          display: flex;
+          flex-direction: column;
+          gap: 20px;
+          border: 1px solid rgba(15, 23, 42, 0.8);
+        }
+
+        .form-field {
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+        }
+
+        .form-label {
+          font-size: 14px;
+          font-weight: 500;
+          color: #cbd5f5;
+        }
+
+        .readonly-text {
+          font-size: 14px;
+          color: #9ca3af;
+        }
+
+        .text-input {
+          width: 100%;
+          padding: 10px 12px;
+          border-radius: 10px;
+          border: 1px solid #1f2937;
+          background: #020617;
+          color: #e5e7eb;
+          font-size: 14px;
+          font-family: inherit;
+          outline: none;
+        }
+
+        .text-input::placeholder {
+          color: #64748b;
+        }
+
+        .text-input:focus {
+          border-color: #a855f7;
+          box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.65);
+        }
+
+        .helper-text {
+          font-size: 12px;
+          color: #f97373;
+        }
+
+        .button-row {
+          margin-top: 8px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        .primary-button,
+        .danger-button {
+          width: 100%;
+          padding: 11px 0;
+          border-radius: 999px;
+          border: none;
+          font-size: 14px;
+          font-weight: 600;
+          cursor: pointer;
+        }
+
+        .primary-button {
+          background: linear-gradient(90deg, #a855f7, #ec4899);
+          color: #f9fafb;
+          letter-spacing: 0.03em;
+        }
+
+        .primary-button:hover {
+          filter: brightness(1.03);
+          box-shadow: 0 12px 30px rgba(236, 72, 153, 0.35);
+        }
+
+        .danger-button {
+          background: #111827;
+          color: #f97373;
+          border: 1px solid #581c87;
+        }
+
+        .danger-button:hover {
+          background: #020617;
+          border-color: #fb7185;
+        }
+
+        .complete-wrapper {
+          margin-top: 10px;
+          text-align: center;
+        }
+
+        .complete-button {
+          padding: 8px 20px;
+          border-radius: 999px;
+          border: 1px solid #1f2937;
+          background: #020617;
+          color: #e5e7eb;
+          font-size: 13px;
+          font-weight: 500;
+          cursor: pointer;
+        }
+
+        .complete-button:hover {
+          background: #0b1120;
+        }
+
+        /* ===== 탈퇴 모달 ===== */
+        .modal-backdrop {
+          position: fixed;
+          inset: 0;
+          background: rgba(15, 23, 42, 0.7);
+          display: none;
+          align-items: center;
+          justify-content: center;
+          z-index: 300;
+        }
+
+        .modal {
+          width: 280px;
+          padding: 20px 18px 16px;
+          border-radius: 16px;
+          background: #020617;
+          text-align: center;
+          box-shadow: 0 24px 50px rgba(0, 0, 0, 0.7);
+          border: 1px solid #1f2937;
+        }
+
+        .modal-title {
+          font-size: 15px;
+          font-weight: 600;
+          margin-bottom: 8px;
+          color: #f9fafb;
+        }
+
+        .modal-text {
+          font-size: 12px;
+          color: #9ca3af;
+          margin-bottom: 16px;
+        }
+
+        .modal-actions {
+          display: flex;
+          gap: 8px;
+          justify-content: center;
+        }
+
+        .modal-btn {
+          flex: 1;
+          padding: 8px 0;
+          border-radius: 999px;
+          border: none;
+          font-size: 13px;
+          cursor: pointer;
+        }
+
+        .modal-btn.cancel {
+          background: #111827;
+          color: #e5e7eb;
+          border: 1px solid #1f2937;
+        }
+
+        .modal-btn.confirm {
+          background: #b91c1c;
+          color: #f9fafb;
+          border: 1px solid #fecaca;
+        }
+
+        .modal-btn.cancel:hover {
+          background: #020617;
+        }
+
+        .modal-btn.confirm:hover {
+          filter: brightness(1.05);
+        }
+
+        .show {
+          display: flex !important;
+        }
+
+        @media (max-width: 768px) {
+          .page {
+            padding: 12px 16px 24px;
+          }
+
+          .content {
+            margin-top: 28px;
+          }
+
+          .settings-card {
+            padding: 20px 16px 18px;
+          }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <!-- 헤더 -->
+    <header class="header">
+        <div class="header-top">
+            <h1 class="site-title" id="site-title">Pretest</h1>
+
+            <div class="profile-menu" id="profile-menu">
+                <button class="profile-trigger" type="button" id="profile-toggle">
+                    <span id="profile-nickname">사용자</span>
+                    <span class="profile-trigger-arrow">▼</span>
+                </button>
+
+                <div class="profile-dropdown" id="profile-dropdown">
+                    <button class="profile-menu-item" type="button" data-action="profile">
+                        회원정보 수정
+                    </button>
+                    <button class="profile-menu-item" type="button" data-action="password">
+                        비밀번호 수정
+                    </button>
+                    <button class="profile-menu-item" type="button" data-action="logout">
+                        로그아웃
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="divider"></div>
+    </header>
+
+    <!-- 본문 -->
+    <main class="content">
+        <h2 class="page-heading">회원정보 수정</h2>
+
+        <div class="settings-shell">
+            <form class="settings-card" id="profileForm">
+                <div class="form-field">
+                    <label class="form-label" for="email">이메일</label>
+                    <p class="readonly-text" id="email">-</p>
+                </div>
+
+                <div class="form-field">
+                    <label class="form-label" for="nickname">닉네임</label>
+                    <input
+                            id="nickname"
+                            name="nickname"
+                            type="text"
+                            class="text-input"
+                            placeholder="닉네임을 입력하세요"
+                    />
+                    <div class="helper-text">* 닉네임은 서비스 내에서 공개됩니다.</div>
+                </div>
+
+                <div class="button-row">
+                    <button class="primary-button" type="submit">수정하기</button>
+                    <button class="danger-button" type="button" id="deleteAccountBtn">
+                        회원 탈퇴
+                    </button>
+                </div>
+
+                <div class="complete-wrapper">
+                    <button class="complete-button" type="button" id="completeButton">
+                        수정완료
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+
+<!-- 탈퇴 확인 모달 -->
+<div class="modal-backdrop" id="deleteModal">
+    <div class="modal">
+        <p class="modal-title">회원탈퇴 하시겠습니까?</p>
+        <p class="modal-text">작성된 게시글과 댓글은 삭제됩니다.</p>
+        <div class="modal-actions">
+            <button class="modal-btn cancel" type="button" id="cancelDelete">
+                취소
+            </button>
+            <button class="modal-btn confirm" type="button" id="confirmDelete">
+                확인
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ===== 제목 클릭 → Posts.html =====
+    const siteTitleEl = document.getElementById('site-title');
+    if (siteTitleEl) {
+      siteTitleEl.addEventListener('click', () => {
+        window.location.href = 'Posts.html';
+      });
+    }
+
+    // ===== 프로필 드롭다운 토글 =====
+    const profileMenu = document.getElementById('profile-menu');
+    const profileToggle = document.getElementById('profile-toggle');
+    const profileDropdown = document.getElementById('profile-dropdown');
+    const profileNicknameEl = document.getElementById('profile-nickname');
+
+    if (profileMenu && profileToggle && profileDropdown) {
+      profileToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        profileMenu.classList.toggle('open');
+      });
+
+      profileDropdown.addEventListener('click', (e) => {
+        const target = e.target;
+        if (!(target instanceof HTMLElement)) return;
+
+        const action = target.dataset.action;
+        if (!action) return;
+
+        if (action === 'profile') {
+          window.location.href = 'Profile-edit.html';
+        } else if (action === 'password') {
+          window.location.href = 'Password-edit.html';
+        } else if (action === 'logout') {
+          handleLogout();
+        }
+      });
+
+      // 바깥 클릭 시 닫기
+      document.addEventListener('click', (e) => {
+        if (!profileMenu.classList.contains('open')) return;
+        if (!profileMenu.contains(e.target)) {
+          profileMenu.classList.remove('open');
+        }
+      });
+
+      // ESC로 닫기
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          profileMenu.classList.remove('open');
+        }
+      });
+    }
+
+    // ===== 로그아웃 처리 =====
+    async function handleLogout() {
+      try {
+        await fetch('/api/logout', {
+          method: 'POST',
+          credentials: 'include'
+        });
+      } catch (err) {
+        console.error(err);
+      } finally {
+        window.location.href = 'login.html';
+      }
+    }
+
+    // ===== 현재 로그인한 사용자 정보 로드 =====
+    async function loadCurrentUser() {
+      try {
+        const res = await fetch('/api/me', {
+          method: 'GET',
+          credentials: 'include'
+        });
+
+        if (res.status === 401) {
+          window.location.href = 'login.html';
+          return;
+        }
+
+        if (!res.ok) {
+          console.error('failed to load current user', res.status);
+          return;
+        }
+
+        // { userId, nickname, email }
+        const data = await res.json();
+
+        const emailEl = document.getElementById('email');
+        const nicknameInput = document.getElementById('nickname');
+
+        if (emailEl && data.email) {
+          emailEl.textContent = data.email;
+        }
+        if (nicknameInput && data.nickname) {
+          nicknameInput.value = data.nickname;
+        }
+        if (profileNicknameEl && data.nickname) {
+          profileNicknameEl.textContent = data.nickname;
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    // ===== 회원 탈퇴 모달 제어 =====
+    const deleteBtn = document.getElementById('deleteAccountBtn');
+    const deleteModal = document.getElementById('deleteModal');
+    const cancelDelete = document.getElementById('cancelDelete');
+    const confirmDelete = document.getElementById('confirmDelete');
+
+    deleteBtn.addEventListener('click', () => {
+      deleteModal.classList.add('show');
+    });
+
+    cancelDelete.addEventListener('click', () => {
+      deleteModal.classList.remove('show');
+    });
+
+  confirmDelete.addEventListener('click', async () => {
+    deleteModal.classList.remove('show');
+
+  const ok = confirm('정말 탈퇴하시겠습니까? 탈퇴 후에는 복구할 수 없습니다.');
+  if (!ok) return;
+
+  try {
+    const res = await fetch('/api/me', {
+      method: 'DELETE',
+      credentials: 'include',
+    });
+
+    if (res.status === 401) {
+      alert('로그인이 필요합니다.');
+      window.location.href = 'login.html';
+      return;
+    }
+
+    if (!res.ok && res.status !== 204) {
+      alert('회원 탈퇴에 실패했습니다. (status: ' + res.status + ')');
+      return;
+    }
+
+    alert('회원 탈퇴가 완료되었습니다.');
+    // 세션도 서버에서 invalidate 되었으니 로그인 페이지로 이동
+    window.location.href = 'login.html';
+  } catch (err) {
+    console.error(err);
+    alert('서버와 통신 중 오류가 발생했습니다.');
+  }
+});
+
+    document.getElementById('profileForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const nickname = document.getElementById('nickname').value.trim();
+
+    if (!nickname) {
+      alert('닉네임을 입력해주세요.');
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/me/nickname', {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        // @PatchMapping("/me/nickname") 에서 받는 DTO: { "nickname": "..." }
+        body: JSON.stringify({ nickname }),
+        credentials: 'include'
+      });
+
+      if (res.status === 401) {
+        alert('로그인이 필요합니다.');
+        window.location.href = 'login.html';
+        return;
+      }
+
+      if (!res.ok) {
+        alert('닉네임 수정에 실패했습니다. (status: ' + res.status + ')');
+        return;
+      }
+
+      alert('닉네임이 수정되었습니다.');
+      window.location.href = 'Posts.html';
+    } catch (err) {
+      console.error(err);
+      alert('서버와 통신 중 오류가 발생했습니다.');
+    }
+  });
+
+  // "수정완료" 버튼은 그대로 목록 이동용으로 사용
+  document.getElementById('completeButton').addEventListener('click', () => {
+    window.location.href = 'Posts.html';
+  });
+
+
+    // 페이지 로드 시 현재 유저 정보 채우기
+    loadCurrentUser();
+</script>
+</body>
+</html>

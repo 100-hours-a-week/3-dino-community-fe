@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <title>회원가입 - Pretest</title>
+    <style>
+        * {
+          box-sizing: border-box;
+          margin: 0;
+          padding: 0;
+        }
+
+        :root {
+          --bg-main: #0f172a;      /* 다크 네이비 */
+          --bg-card: #0b1120;      /* 카드용 짙은 네이비 */
+          --accent: #6366f1;       /* 인디고 */
+          --accent-soft: rgba(99, 102, 241, 0.22);
+          --border-soft: #1f2937;
+          --text-main: #e5e7eb;
+          --text-muted: #9ca3af;
+          --error: #f97373;
+        }
+
+        body {
+          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+          background: radial-gradient(circle at top, #111827 0, #020617 55%, #000 100%);
+          color: var(--text-main);
+          min-height: 100vh;
+        }
+
+        .app-shell {
+          min-height: 100vh;
+          display: flex;
+          flex-direction: column;
+          padding: 16px 24px;
+        }
+
+        /* ===== 상단 헤더 ===== */
+        .app-header {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 4px 8px 12px;
+          max-width: 1120px;
+          width: 100%;
+          margin: 0 auto;
+          border-bottom: 1px solid rgba(31, 41, 55, 0.8);
+        }
+
+        .app-logo {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          cursor: default;
+        }
+
+        .app-logo-mark {
+          width: 28px;
+          height: 28px;
+          border-radius: 9px;
+          background: radial-gradient(circle at 30% 0, #a855f7, #6366f1 60%, #22c1c3 100%);
+          box-shadow: 0 0 18px rgba(99, 102, 241, 0.7);
+        }
+
+        .app-logo-text-main {
+          font-size: 20px;
+          font-weight: 700;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+        }
+
+        .app-logo-text-sub {
+          font-size: 11px;
+          color: var(--text-muted);
+        }
+
+        .app-header-right {
+          font-size: 11px;
+          color: var(--text-muted);
+        }
+
+        /* ===== 메인 영역 (좌우 2컬럼) ===== */
+        .app-main {
+          flex: 1;
+          display: flex;
+          justify-content: center;
+          align-items: stretch;
+          padding: 32px 0 24px;
+        }
+
+        .app-main-inner {
+          max-width: 1120px;
+          width: 100%;
+          display: grid;
+          grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+          gap: 48px;
+          align-items: center;
+        }
+
+        /* ===== 왼쪽: 소개 영역 ===== */
+        .hero {
+          padding: 8px 4px;
+          color: var(--text-main);
+        }
+
+        .hero-badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          font-size: 11px;
+          padding: 5px 10px;
+          border-radius: 999px;
+          border: 1px solid rgba(148, 163, 184, 0.5);
+          background: rgba(15, 23, 42, 0.7);
+          margin-bottom: 16px;
+        }
+
+        .hero-badge-dot {
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #22c55e;
+          box-shadow: 0 0 8px #22c55e;
+        }
+
+        .hero-title {
+          font-size: 30px;
+          line-height: 1.3;
+          font-weight: 700;
+          margin-bottom: 12px;
+        }
+
+        .hero-title span {
+          color: #a855f7;
+        }
+
+        .hero-subtitle {
+          font-size: 13px;
+          color: var(--text-muted);
+          margin-bottom: 24px;
+          max-width: 460px;
+        }
+
+        .hero-list {
+          list-style: none;
+          font-size: 12px;
+          color: var(--text-muted);
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+        }
+
+        .hero-list li::before {
+          content: "•";
+          margin-right: 6px;
+          color: #a855f7;
+        }
+
+        /* ===== 오른쪽: 회원가입 카드 ===== */
+        .signup-card {
+          background: radial-gradient(circle at top left, rgba(79, 70, 229, 0.16), transparent 60%),
+                      var(--bg-card);
+          border-radius: 20px;
+          border: 1px solid rgba(75, 85, 99, 0.7);
+          box-shadow:
+            0 18px 45px rgba(15, 23, 42, 0.85),
+            0 0 0 1px rgba(15, 23, 42, 0.9);
+          padding: 24px 24px 20px;
+          display: flex;
+          flex-direction: column;
+          gap: 18px;
+        }
+
+        .signup-title {
+          font-size: 20px;
+          font-weight: 600;
+          margin-bottom: 2px;
+        }
+
+        .signup-subtitle {
+          font-size: 12px;
+          color: var(--text-muted);
+        }
+
+        .signup-form {
+          text-align: left;
+          margin-top: 8px;
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+        }
+
+        .field {
+          margin: 0;
+        }
+
+        .field label {
+          display: block;
+          font-size: 12px;
+          font-weight: 500;
+          margin-bottom: 4px;
+          color: #e5e7eb;
+        }
+
+        .field label span.required {
+          color: #fb7185;
+          margin-left: 2px;
+        }
+
+        .field input {
+          width: 100%;
+          border-radius: 8px;
+          border: 1px solid var(--border-soft);
+          padding: 9px 11px;
+          font-size: 13px;
+          outline: none;
+          background: rgba(15, 23, 42, 0.9);
+          color: var(--text-main);
+          transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+        }
+
+        .field input::placeholder {
+          color: #6b7280;
+        }
+
+        .field input:focus {
+          border-color: var(--accent);
+          box-shadow: 0 0 0 1px var(--accent-soft);
+          background: #020617;
+        }
+
+        .helper-text {
+          font-size: 11px;
+          color: var(--text-muted);
+          margin-top: 3px;
+          min-height: 14px;
+        }
+
+        .helper-text.error {
+          color: var(--error);
+        }
+
+        .submit-btn {
+          width: 100%;
+          margin-top: 2px;
+          padding: 10px 0;
+          border-radius: 999px;
+          border: none;
+          background: linear-gradient(135deg, #6366f1, #8b5cf6);
+          color: #f9fafb;
+          font-weight: 600;
+          font-size: 14px;
+          cursor: pointer;
+          box-shadow: 0 10px 22px rgba(129, 140, 248, 0.7);
+          transition: transform 0.05s ease, box-shadow 0.1s ease, filter 0.1s ease;
+        }
+
+        .submit-btn:hover {
+          filter: brightness(1.03);
+        }
+
+        .submit-btn:active {
+          transform: translateY(1px);
+          box-shadow: 0 6px 16px rgba(129, 140, 248, 0.6);
+        }
+
+        .go-login {
+          margin-top: 10px;
+          font-size: 12px;
+          color: var(--text-muted);
+          text-align: center;
+        }
+
+        .go-login button {
+          border: none;
+          background: none;
+          color: #c4b5fd;
+          font-weight: 600;
+          cursor: pointer;
+          padding: 0;
+          margin-left: 4px;
+          font-size: 12px;
+        }
+
+        .go-login button:hover {
+          text-decoration: underline;
+        }
+
+        @media (max-width: 900px) {
+          .app-main-inner {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 32px;
+          }
+
+          .hero {
+            order: 2;
+            text-align: center;
+          }
+
+          .hero-subtitle,
+          .hero-list {
+            margin-left: auto;
+            margin-right: auto;
+          }
+
+          .signup-card {
+            order: 1;
+          }
+        }
+
+        @media (max-width: 600px) {
+          .app-shell {
+            padding: 12px 16px;
+          }
+
+          .signup-card {
+            padding: 20px 18px 16px;
+          }
+        }
+    </style>
+</head>
+<body>
+<div class="app-shell">
+    <!-- 헤더 -->
+    <header class="app-header">
+        <div class="app-logo">
+            <div class="app-logo-mark"></div>
+            <div>
+                <div class="app-logo-text-main">PRETEST</div>
+                <div class="app-logo-text-sub">PREpare conTEST</div>
+            </div>
+        </div>
+        <div class="app-header-right">
+            출제·검수 인력 구인 서비스
+        </div>
+    </header>
+
+    <!-- 메인 -->
+    <main class="app-main">
+        <div class="app-main-inner">
+            <!-- 왼쪽: 소개 -->
+            <section class="hero">
+                <div class="hero-badge">
+                    <span class="hero-badge-dot"></span>
+                    <span>nmk명 대기중</span>
+                </div>
+                <h2 class="hero-title">
+                    <span>Pretest</span>와 함께<br />
+                    프로그래밍 대회를 설계하세요.
+                </h2>
+                <p class="hero-subtitle">
+                    문제 출제·검수, 관리, 운영까지.<br />
+                    Pretest 파트너 계정을 만들고,
+                    함께 일할 운영 인력을 찾거나 팀에 참여해 보세요.
+                </p>
+                <ul class="hero-list">
+                    <li>문제 출제/검수 경험과 보유 능력을 한 곳에서 관리</li>
+                    <li>팀 단위 협업을 위한 역할·권한 구조 설계 예정</li>
+                </ul>
+            </section>
+
+            <!-- 오른쪽: 회원가입 카드 -->
+            <section class="signup-card">
+                <div>
+                    <h2 class="signup-title">Pretest 계정 만들기</h2>
+                    <p class="signup-subtitle">
+                        운영·검수 작업에 참여하거나, 새로운 대회 개최를 위해 파트너를 모집해 보세요.
+                    </p>
+                </div>
+
+                <form class="signup-form" id="signup-form">
+                    <div class="field">
+                        <label>이메일<span class="required">*</span></label>
+                        <input id="email" type="email" placeholder="you@pretest.team" required />
+                        <div class="helper-text" id="email-helper"></div>
+                    </div>
+
+                    <div class="field">
+                        <label>비밀번호<span class="required">*</span></label>
+                        <input id="password" type="password" placeholder="비밀번호를 입력하세요" required />
+                        <div class="helper-text" id="password-helper"></div>
+                    </div>
+
+                    <div class="field">
+                        <label>비밀번호 확인<span class="required">*</span></label>
+                        <input id="password-confirm" type="password" placeholder="비밀번호를 한번 더 입력하세요" required />
+                        <div class="helper-text" id="password-confirm-helper"></div>
+                    </div>
+
+                    <div class="field">
+                        <label>닉네임<span class="required">*</span></label>
+                        <input id="nickname" type="text" placeholder="표시할 이름을 입력하세요" required />
+                        <div class="helper-text" id="nickname-helper"></div>
+                    </div>
+
+                    <button class="submit-btn" type="submit">회원가입</button>
+                </form>
+
+                <div class="go-login">
+                    이미 Pretest 계정이 있으신가요?
+                    <button type="button" onclick="location.href='login.html'">로그인</button>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+
+<script>
+    const form = document.getElementById('signup-form');
+
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const passwordConfirmInput = document.getElementById('password-confirm');
+    const nicknameInput = document.getElementById('nickname');
+
+    const emailHelper = document.getElementById('email-helper');
+    const passwordHelper = document.getElementById('password-helper');
+    const passwordConfirmHelper = document.getElementById('password-confirm-helper');
+    const nicknameHelper = document.getElementById('nickname-helper');
+
+    function clearHelpers() {
+      [emailHelper, passwordHelper, passwordConfirmHelper, nicknameHelper].forEach(h => {
+        h.textContent = '';
+        h.classList.remove('error');
+      });
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearHelpers();
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+      const passwordConfirm = passwordConfirmInput.value;
+      const nickname = nicknameInput.value.trim();
+
+      let hasError = false;
+
+      if (!email) {
+        emailHelper.textContent = '이메일을 입력하세요.';
+        emailHelper.classList.add('error');
+        hasError = true;
+      }
+
+      if (!password) {
+        passwordHelper.textContent = '비밀번호를 입력하세요.';
+        passwordHelper.classList.add('error');
+        hasError = true;
+      }
+
+      if (password !== passwordConfirm) {
+        passwordConfirmHelper.textContent = '비밀번호가 일치하지 않습니다.';
+        passwordConfirmHelper.classList.add('error');
+        hasError = true;
+      }
+
+      if (!nickname) {
+        nicknameHelper.textContent = '닉네임을 입력하세요.';
+        nicknameHelper.classList.add('error');
+        hasError = true;
+      }
+
+      if (hasError) return;
+
+      const payload = {
+        email: email,
+        password: password,
+        nickname: nickname
+      };
+
+      try {
+        const res = await fetch('/api/join', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (res.status === 201) {
+          window.location.href = 'login.html';
+        } else if (res.status === 409) {
+          emailHelper.textContent = '이미 사용 중인 이메일입니다.';
+          emailHelper.classList.add('error');
+        } else if (res.status === 400) {
+          alert('입력값이 올바르지 않습니다. 다시 확인해주세요.');
+        } else {
+          alert('회원가입에 실패했습니다. 잠시 후 다시 시도해주세요. (status: ' + res.status + ')');
+        }
+      } catch (err) {
+        console.error(err);
+        alert('서버와 통신 중 오류가 발생했습니다.');
+      }
+    });
+</script>
+</body>
+</html>
